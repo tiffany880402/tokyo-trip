@@ -16,7 +16,7 @@ const DAYS = [
  {t:'14:04', ti:'日暮里 → 鶯谷', d:'山手線（上野・東京方面／外環線），一站而已。', dur:'1 分', ic:'train', q:'日暮里駅'},
  {t:'14:30', ti:'先寄放個行李・LANDABOUT', d:'鶯谷站走 3 分鐘（有一段下坡），行李寄放好再出門。', dur:'30 分', ic:'hotel', q:'LANDABOUT TOKYO 根岸3-4-5'},
  {t:'15:00', ti:'鶯谷 → 池袋', d:'山手線（池袋・新宿方面／內環線），約 20 分鐘。', dur:'20 分', ic:'train', q:'池袋駅'},
- {t:'15:20', photo:'b_26_000', ti:'I’m donut?（池袋店）', d:'發跡於福岡的生甜甜圈專賣店，被稱作「既像甜甜圈又不像甜甜圈」。點餐要自己在單子上寫好再交出去，只收無現金支付。', dur:'1 小時', ic:'cafe', q:'I\'m donut? 池袋'},
+ {t:'15:20', photo:'b_26_000', pocket:['waffle'], ti:'I’m donut?（池袋店）', d:'發跡於福岡的生甜甜圈專賣店，被稱作「既像甜甜圈又不像甜甜圈」。點餐要自己在單子上寫好再交出去，只收無現金支付。', dur:'1 小時', ic:'cafe', q:'I\'m donut? 池袋'},
  {t:'16:20', photo:'b_27_002', ti:'吉伊卡哇樂園 Chiikawa Park', d:'逛個兩小時！B1F 體驗展示區有 14 個主題空間，第一間是 4 公尺高的三面環繞劇場。全場只收無現金，沒有置物櫃。', dur:'1 小時 40 分', ic:'shop', q:'ちいかわパーク サンシャインシティ アネックス',
    tips:['髮箍販售區是 B1F 唯一能買周邊的地方，中央那棵大樹的鬍子會上下動','海獺巡邏車可以坐進去拍照，就在「夜之森」入口前','惡夢房間、哥布林牢房、拾魔都在動線上','最後的粉絲見面會：吉伊卡哇、小八、兔兔、小桃鼠隨機出現兩位，遇到誰全靠緣分']},
  {t:'18:00', photo:'b_30_000', ti:'晚餐時間', d:'來吃個晚餐吧！無敵家、立食美登利、大眾燒肉 KOGUMAYA 三選一。', dur:'1 小時', ic:'food', food:0, q:'池袋駅 東口'},
@@ -93,7 +93,7 @@ const DAYS = [
  {t:'10:30', photo:'u_akabane', ti:'東京鐵塔拍照巡禮', d:'赤羽橋 E21 出口 → 芝公園 → とうふ屋うかい斜坡。', dur:'2 小時', ic:'view', q:'赤羽橋駅 赤羽橋口',
    tips:['赤羽橋站 E21 出口：出站右手邊過馬路，靠在欄杆上和路牌、鐵塔同框','芝公園：往鐵塔方向走，對面就是公園長椅','とうふ屋うかい附近的斜坡，上方停車場招牌旁的機位要排比較久']},
  {t:'12:30', photo:'u_stairs', ti:'午餐・東京鐵塔 Foot Town', d:'肚子餓了吧，找找東京鐵塔 Foot Town 裡有什麼吃。', dur:'1 小時', ic:'food', q:'東京タワー フットタウン'},
- {t:'13:30', photo:'b_47_000', ti:'麻布十番商店街', d:'散步前往麻布，狸貓煎餅、鯛魚燒、甜甜圈、串燒都在這條街。', dur:'1.5 小時', ic:'walk', food:0, q:'麻布十番商店街'},
+ {t:'13:30', photo:'b_47_000', pocket:['ogawa'], ti:'麻布十番商店街', d:'散步前往麻布，狸貓煎餅、鯛魚燒、甜甜圈、串燒都在這條街。', dur:'1.5 小時', ic:'walk', food:0, q:'麻布十番商店街'},
  {t:'15:00', photo:'u_maman', ti:'六本木 Hills', d:'六本木逛逛，廣場看大蜘蛛雕塑「Maman」。', dur:'1 小時', ic:'view', q:'六本木ヒルズ ママン'},
  {t:'16:00', ti:'六本木 → 五反田', d:'日比谷線到惠比壽，轉山手線（品川・東京方面／內環線）5 分鐘到五反田。', dur:'25 分', ic:'train', q:'六本木駅'},
  {t:'17:30', photo:'b_48_000', ti:'五反田晚餐', d:'肚子應該餓了吧！漢堡排、拉麵、沾麵、烏龍麵都在這裡。', dur:'1 小時', ic:'food', food:1, q:'五反田駅'},
@@ -135,7 +135,7 @@ const DAYS = [
  {t:'09:00', ti:'鶯谷 → 新宿', d:'08:00 起床刷牙，09:00 出門。山手線（池袋・新宿方面／內環線）。', dur:'30 分', ic:'train', q:'鶯谷駅'},
  {t:'09:30', photo:'b_55_002', ti:'新宿吃早餐', d:'Sarabeth’s、Cafe AALIYA 的法式吐司、澤村 NEWoMan 三選一。', dur:'1 小時', ic:'cafe', food:0, q:'新宿三丁目'},
  {t:'10:30', photo:'b_56_002', ti:'新宿百貨逛逛', d:'反正就是百貨逛逛，去 Alpen 看睡袋嗎！', dur:'2 小時', ic:'shop', q:'新宿駅 東口'},
- {t:'12:30', photo:'b_55_000', ti:'AFURI 辛紅', d:'AFURI 的辛辣概念店，招牌「柚子辛紅拉麵」：雞清湯加辣椒、辣味噌和高知柚子汁。不收現金。', dur:'1 小時', ic:'food', q:'AFURI 辛紅 新宿サブナード'},
+ {t:'12:30', photo:'b_55_000', ti:'AFURI 辛紅', d:'AFURI 的辛辣概念店，招牌「柚子辛紅拉麵」：雞清湯加辣椒、辣味噌和高知柚子汁。不收現金。', dur:'1 小時', ic:'food', pocket:['hayashida','waffle'], q:'AFURI 辛紅 新宿サブナード'},
  {t:'13:30', photo:'b_56_004', ti:'歌舞伎町・哥吉拉', d:'Hotel Gracery 頂樓的哥吉拉頭，從歌舞伎町一番街抬頭就拍得到。新宿區還發給牠「特別住民票」。', dur:'1 小時', ic:'view', q:'ゴジラヘッド 新宿'},
  {t:'15:00', ti:'新宿 → 日本大通', d:'湘南新宿線到橫濱，轉港未來線 3 站到日本大通。', dur:'50 分', ic:'train', q:'新宿駅'},
  {t:'16:40', photo:'b_58_000', ti:'大さん橋屋頂看日落', d:'橫濱港的木棧道屋頂，看港未來的日落和夜景。', dur:'20 分', ic:'view', q:'大さん橋'},
@@ -164,7 +164,7 @@ const DAYS = [
    tips:['八公是秋田犬，主人是東京帝國大學的上野英三郎教授，每天在澀谷站等主人下班','1925 年教授過世後，八公還是每天到車站等，等了約 10 年，直到 1935 年過世','站前的「澀谷十字路口」人多的時候，一次綠燈就有大約 3,000 人同時過馬路']},
  {t:'15:45', photo:'b_63_000', pos:'50% 75%', ti:'SHIBUYA SKY', d:'15:45 準備上去排隊，16:00 上頂樓。1 月初日落大約 16:40，剛好從夕陽看到夜景。', dur:'2 小時', ic:'view', q:'SHIBUYA SKY',
    tips:['在 Shibuya Scramble Square 的 14 樓、45 樓、46 樓和頂樓，離地 229 公尺，是澀谷最高的地方','2019 年秋天開幕','頂樓「SKY STAGE」是露天的，可以從正上方往下看十字路口']},
- {t:'18:00', photo:'w_shibuya_xmas', ti:'晚餐・極味や 澀谷 PARCO', d:'澀谷逛起來⛄ 找飯吃！', dur:'2 小時', ic:'food', q:'極味や 渋谷パルコ'},
+ {t:'18:00', photo:'w_shibuya_xmas', ti:'晚餐・極味や 澀谷 PARCO', d:'澀谷逛起來⛄ 找飯吃！', dur:'2 小時', ic:'food', pocket:['tsubakido','pass'], q:'極味や 渋谷パルコ'},
  {t:'20:00', ti:'澀谷 → 鶯谷', d:'山手線（新宿・池袋方面／外環線）。', dur:'35 分', ic:'train', q:'渋谷駅'},
  {t:'21:00', ti:'洗洗睡吧・收行李', d:'明天就要回家了，把行李和伴手禮收好！', dur:'', ic:'hotel', q:'LANDABOUT TOKYO 根岸3-4-5'}
 ],
@@ -348,7 +348,7 @@ function renderPlan(){
     return `<article class="acard pc${i===nowIdx?' now':''}" data-item="${i}" tabindex="0" role="button" aria-label="${esc(it.ti)}">
       <div class="pc-img${img?'':' noimg'}"${img?` style="background-image:url('${img}')${it.pos?`;background-position:${it.pos}`:''}"`:''}>${img?'':icon(it.ic,30)}${it.t?`<span class="pc-t num">${it.t}</span>`:''}</div>
       <div class="pc-b"><h3>${esc(it.ti)}</h3><p>${esc(it.d)}</p>
-        <div class="pc-f"><span class="pc-meta">${it.dur?`${clockI}${esc(it.dur)}`:''}${it.food!=null?`<em class="fd">${d.food[it.food].list.length} 家選項</em>`:''}${it.warn?'<em class="wn">待確認</em>':''}</span>${nav}</div></div></article>`;
+        <div class="pc-f"><span class="pc-meta">${it.dur?`${clockI}${esc(it.dur)}`:''}${it.food!=null?`<em class="fd">${d.food[it.food].list.length} 家選項</em>`:''}${it.pocket?`<em class="pk">📌 備用 ${it.pocket.length}</em>`:''}${it.warn?'<em class="wn">待確認</em>':''}</span>${nav}</div></div></article>`;
   }).join('');
   const v = $('#v-plan'); v.className = 'view plan';
   v.innerHTML = `
@@ -378,12 +378,47 @@ function openSheet(i){
       ${it.url?`<a class="s-link" href="${esc(it.url[1])}" target="_blank" rel="noopener">${esc(it.url[0])} ↗</a>`:''}
       ${it.warn?`<div class="flag warn"><b>待確認・${esc(it.warn[0])}</b><br>${esc(it.warn[1])}</div>`:''}
       ${foodHtml}
+      ${it.pocket?`<div class="s-sec"><h4>📌 口袋名單・備用</h4><ul class="pk-list in-sheet">${it.pocket.map(id=>PK[id]).filter(Boolean).map(pkRow).join('')}</ul></div>`:''}
       ${it.q?`<a class="s-nav" href="${mapsUrl(it.q)}" target="_blank" rel="noopener">${navI}開啟 Google 地圖導航</a>`:''}
     </div>`;
   const sh = $('#sheet'); sh.hidden = false; requestAnimationFrame(() => sh.classList.add('open'));
   document.body.style.overflow = 'hidden'; $('#sheet-close').focus();
 }
 function closeSheet(){ const sh = $('#sheet'); sh.classList.remove('open'); document.body.style.overflow = ''; const k = modalKind; modalKind = ''; editId = null; setTimeout(() => { sh.hidden = true; sh.classList.remove('form'); }, 220); }
+
+
+/* ---------- 口袋名單（備用）：使用者整理的 16 間 ---------- */
+const POCKET = [
+ {id:'longweekend', c:'cafe', n:'LONG WEEKEND', a:'三軒茶屋', x:'內用位子不多，咖啡好喝，適合一個人放空。', q:'LONG WEEKEND 三軒茶屋'},
+ {id:'lug', c:'cafe', n:'LUG', a:'幡ヶ谷', x:'麵包跟濃湯必點，開到很晚。週一、週二公休別撲空！', q:'LUG 幡ヶ谷', warn:'週一、二公休：你們 1/4（一）、1/5（二）都碰到'},
+ {id:'tutu', c:'cafe', n:'TUTU', a:'学芸大学', x:'開到 20:00，佛卡夏非常好吃。假日人多，要先手寫登記等叫名。', q:'TUTU 学芸大学'},
+ {id:'pix', c:'cafe', n:'PIX -Coffee/Wine-', a:'中目黒', x:'漂亮的店，開到 23:00，寵物友善，磅蛋糕好吃，適合約會、姐妹聚會拍照。', q:'PIX Coffee Wine 中目黒'},
+ {id:'ogawa', c:'cafe', n:'OGAWA COFFEE LABORATORY', a:'麻布台 / 下北澤 / 櫻新町', x:'京都小川珈琲的實驗室型咖啡店，看得到沖煮過程。麻布台店在麻布台 Hills Market 裡（神谷町站），可以挑豆子配自己的綜合豆。', q:'OGAWA COFFEE LABORATORY 麻布台', near:'1/1 麻布台'},
+ {id:'waffle', c:'cafe', n:'MR.waffle', a:'各大車站', x:'比利時鬆餅，留言推焦糖口味，在車站聞到香味就買。池袋 Echika 地下街、新宿 Lumine 2 外面都有。', q:'MR.waffle Echika池袋', near:'12/29 池袋・1/3 新宿'},
+ {id:'nocafe', c:'cafe', n:'No. café', a:'地點未確認', x:'拿鐵拉花配巧克力蛋糕。', q:'No. cafe 東京', unsure:true},
+ {id:'night', c:'cafe', n:'夜間咖啡廳（冰抹茶）', a:'店名未確認', x:'圖裡看不清楚店名，先記著。', unsure:true},
+ {id:'hayashida', c:'meal', n:'らぁ麺 はやし田 新宿本店', a:'新宿三丁目', x:'鴨＋大山雞的醬油拉麵，店在丸井本館後面的小路，要找一下。作者說最好吃的是溏心蛋。11:00–23:00。', q:'らぁ麺 はやし田 新宿本店', near:'1/3 新宿'},
+ {id:'juicy', c:'meal', n:'The Juicy Dumpling', a:'下北澤', x:'餃子專門店。', q:'The Juicy Dumpling 下北沢'},
+ {id:'ichima', c:'meal', n:'蕎麦 一真', a:'分店未確認', x:'ざるそば配天婦羅，新潟へぎそば路線；東京有飯田橋、赤坂等店。', q:'蕎麦 一真 東京', unsure:true},
+ {id:'tsubakido', c:'bar', n:'桜ヶ丘 椿堂', a:'澀谷', x:'隱藏版居酒屋，澀谷站走路約 3 分鐘。名物是痛風盛り和半隻炸雞。', q:'桜ヶ丘 椿堂 渋谷', near:'1/4 澀谷'},
+ {id:'pass', c:'bar', n:'PASS', a:'澀谷・並木橋', x:'2026 年 3 月開的音樂酒吧，大型客製音響聽爵士、Dub、Hip-hop。吧台中間有一個「最佳聆聽座位」，一首歌換一個人坐。晚餐後去喝一杯。澀谷站走約 7 分鐘（3 樓）。', q:'PASS 渋谷3-15-2', near:'1/4 澀谷'},
+ {id:'titoten', c:'bar', n:'titoten', a:'地點未確認', x:'葡萄酒吧，麵包配下酒菜。', q:'titoten ワインバー', unsure:true},
+ {id:'loom', c:'bar', n:'loom', a:'幡ヶ谷', x:'葡萄酒吧，有塔可。', q:'loom 幡ヶ谷'},
+ {id:'araizarashi', c:'bar', n:'アライザラシ', a:'三軒茶屋', x:'海獺主題居酒屋，站走路約 2 分鐘。炭火燒、雞肉丸、生蠔是招牌，杯子很可愛。全席可吸菸，不抽菸的人要有心理準備。', q:'アライザラシ 三軒茶屋'}
+];
+const PK = Object.fromEntries(POCKET.map(p => [p.id, p]));
+const PK_CAT = {all:'全部', cafe:'咖啡甜點', meal:'正餐', bar:'居酒屋・酒吧'};
+let pkCat = 'all';
+const pkRow = p => `<li class="pk-i"><div class="pk-h"><b>${esc(p.n)}</b><span class="pk-a">${esc(p.a)}</span></div>
+  <p>${esc(p.x)}</p>
+  <div class="pk-f">${p.near?`<span class="pk-t near">順路・${esc(p.near)}</span>`:''}${p.warn?`<span class="pk-t warn">${esc(p.warn)}</span>`:''}${p.unsure?'<span class="pk-t">未確認</span>':''}
+  ${p.q?`<a class="pk-map" href="${mapsUrl(p.q)}" target="_blank" rel="noopener">${navI}地圖</a>`:''}</div></li>`;
+function pocketHtml(){
+  const list = POCKET.filter(p => pkCat === 'all' || p.c === pkCat);
+  return `<div class="pk-tabs">${Object.entries(PK_CAT).map(([k,v]) => `<button type="button" class="pk-tab${k===pkCat?' on':''}" data-pk="${k}">${v}</button>`).join('')}</div>
+    <ul class="pk-list">${list.map(pkRow).join('')}</ul>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return; pkCat = b.dataset.pk; const w = document.getElementById('pocket'); if (w) w.innerHTML = pocketHtml(); });
 
 /* ---------- Info ---------- */
 function renderInfo(){
@@ -449,6 +484,9 @@ function renderInfo(){
     <div class="card"><div class="sec-title"><span>緊急電話</span></div>
       <dl class="kv num"><dt>警察</dt><dd>110</dd><dt>救護・火災</dt><dd>119</dd></dl>
     </div>
+    <div class="card pocket"><div class="sec-title"><span>📌 口袋名單・備用</span></div>
+      <p class="m-hint">臨時想換地方、多出時間時用。標「順路」的離當天行程很近。年底到 1/3 很多店會休息或改時間，去之前先看一下 Google 地圖。</p>
+      <div id="pocket">${pocketHtml()}</div></div>
     <div class="card acct"><div class="sec-title"><span>帳號</span></div>
       <div class="acct-r">${AUTH && AUTH.photoURL ? `<img src="${esc(AUTH.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span class="acct-av">${esc([...(AUTH && AUTH.displayName || '我')][0])}</span>`}
         <div><b>${esc(AUTH && AUTH.displayName || '')}</b><small>${esc(AUTH && AUTH.email || '')}</small></div></div>
