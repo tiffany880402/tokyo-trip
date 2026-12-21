@@ -529,10 +529,14 @@ function weatherHtml(d){
       <span class="w-tag live">預報</span></div>`;
   }
   return `<div class="wcard">${hollyI}<div class="w-ic">${icon('snow',24)}</div>
-      <div class="w-tx"><b>${esc(d.area)}　<span class="num">${d.cl[0]}°C / ${d.cl[1]}°C</span></b><span>出發前約兩週自動換成真的預報</span></div>
+      <div class="w-tx"><b>${esc(d.area)}　<span class="num">${d.cl[0]}°C / ${d.cl[1]}°C</span></b><span>${wxErr ? '預報暫時抓不到，回到這頁會再試' : '出發前約兩週自動換成真的預報'}</span></div>
       <span class="w-tag">往年平均</span></div>`;
 }
+let wxErr = false, wxBusy = false;
 async function loadWeather(){
+  if (wxBusy) return; wxBusy = true; try { await loadWeather0(); } finally { wxBusy = false; }
+}
+async function loadWeather0(){
   const now = Date.now(), last = DAYS[DAYS.length - 1].date;
   if (new Date(last + 'T23:59:00+09:00').getTime() < now) return;           // 旅行結束就不抓了
   if (new Date(DAYS[0].date + 'T00:00:00+09:00').getTime() - now > 17 * 864e5) return; // 還太早，預報抓不到
@@ -540,14 +544,19 @@ async function loadWeather(){
   await Promise.all(Object.entries(WX_LOC).map(async ([k, [la, lo]]) => {
     if (WX[k] && now - WX[k].at < 3 * 3600e3) return;                         // 3 小時內抓過就用快取
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`);
-      if (!r.ok) return; const j = await r.json(), dd = j.daily || {}, days = {};
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`, { cache: 'no-store' });
+      if (!r.ok){ wxErr = true; return; } const j = await r.json(), dd = j.daily || {}, days = {};
       (dd.time || []).forEach((t, i) => { if (dd.temperature_2m_max[i] != null) days[t] = { hi: dd.temperature_2m_max[i], lo: dd.temperature_2m_min[i], c: dd.weather_code[i], p: dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null }; });
-      WX[k] = { at: now, days }; changed = true;
-    } catch(e){}
+      WX[k] = { at: now, days }; changed = true; wxErr = false;
+    } catch(e){ wxErr = true; }
   }));
+  if (!changed && wxErr) renderPlan(), fillHeroStatus();
   if (changed){ try { localStorage.setItem('tk-wx', JSON.stringify(WX)); } catch(e){} renderPlan(); fillHeroStatus(); }
 }
+
+// 加到主畫面的 App 會一直留在背景，不會重新載入：回到前景、每 30 分鐘都再抓一次
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TRIP) loadWeather(); });
+setInterval(() => { if (!document.hidden && TRIP) loadWeather(); }, 30 * 60e3);
 
 /* ---------- Shared data：記帳 + 購物清單（大家一起改） ---------- */
 let DB = null, USER = null, canWrite = true, isOwner = false;
