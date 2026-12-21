@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 */3 * * *"   # 每 3 小時重新部署一次，更新天氣
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +29,9 @@ jobs:
 
       - name: Build project
         run: npm run build
+
+      - name: Fetch weather
+        run: node scripts/fetch-weather.mjs || true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

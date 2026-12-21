@@ -541,14 +541,26 @@ async function loadWeather0(force){
   if (new Date(last + 'T23:59:00+09:00').getTime() < now) return;           // 旅行結束就不抓了
   if (new Date(DAYS[0].date + 'T00:00:00+09:00').getTime() - now > 17 * 864e5) return; // 還太早，預報抓不到
   let changed = false;
+  const fresh = k => WX[k] && now - WX[k].at < 3 * 3600e3 && WX[k].days && WX[k].days[DAYS[0].date];
+  const get = async (url, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try { const r = await fetch(url, { cache: 'no-store', signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
+  // 1) 先拿網站自己的 weather.json（GitHub 每 3 小時更新）；有些網路連不到天氣網站
+  if (force || !fresh('tokyo') || !fresh('fuji')){
+    try { const j = await get('./weather.json', 8000);
+      for (const k of Object.keys(WX_LOC)) if (j[k] && j[k].days && Object.keys(j[k].days).length && (!WX[k] || j[k].at > WX[k].at || !fresh(k))){ WX[k] = j[k]; changed = true; }
+      wxErr = false;
+    } catch(e){}
+  }
+  // 2) 還是沒有，再直接問天氣網站（最多等 8 秒）
   await Promise.all(Object.entries(WX_LOC).map(async ([k, [la, lo]]) => {
-    if (!force && WX[k] && now - WX[k].at < 3 * 3600e3 && WX[k].days && WX[k].days[DAYS[0].date]) return;                         // 3 小時內抓過就用快取
+    if (!force && fresh(k)) return;
+    if (changed && WX[k] && WX[k].days && WX[k].days[DAYS[0].date]) return;
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`, { cache: 'no-store' });
-      if (!r.ok){ wxErr = true; return; } const j = await r.json(), dd = j.daily || {}, days = {};
+      const j = await get(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`, 8000);
+      const dd = j.daily || {}, days = {};
       (dd.time || []).forEach((t, i) => { if (dd.temperature_2m_max[i] != null) days[t] = { hi: dd.temperature_2m_max[i], lo: dd.temperature_2m_min[i], c: dd.weather_code[i], p: dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null }; });
       WX[k] = { at: now, days }; changed = true; wxErr = false;
-    } catch(e){ wxErr = true; }
+    } catch(e){ if (!(WX[k] && WX[k].days && WX[k].days[DAYS[0].date])) wxErr = true; }
   }));
   if (!changed && wxErr) renderPlan(), fillHeroStatus();
   if (changed){ try { localStorage.setItem('tk-wx', JSON.stringify(WX)); } catch(e){} renderPlan(); fillHeroStatus(); }
