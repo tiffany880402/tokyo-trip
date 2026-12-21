@@ -522,10 +522,10 @@ const WMO = c => c === 0 ? ['☀️','晴'] : c <= 2 ? ['🌤️','晴時多雲'
 function weatherHtml(d){
   const f = WX[wxLoc(d)] && WX[wxLoc(d)].days && WX[wxLoc(d)].days[d.date];
   if (f){
-    const [em, lab] = WMO(f.c), cold = f.lo <= 0 ? '・會到 0 度以下，暖暖包帶好' : '';
+    const [em, lab] = WMO(f.c), lo = Math.round(f.lo) || 0, cold = lo < 0 ? '・會到零下，暖暖包帶好' : lo <= 1 ? '・早晚接近 0 度，暖暖包帶好' : '';
     const rain = f.p != null && f.p >= 30 ? `・降雨機率 ${f.p}%，帶傘` : (f.p != null ? `・降雨機率 ${f.p}%` : '');
     return `<div class="wcard">${hollyI}<div class="w-ic w-em">${em}</div>
-      <div class="w-tx"><b>${esc(d.area)}　<span class="num">${Math.round(f.hi)}°C / ${Math.round(f.lo)}°C</span></b><span>${lab}${rain}${cold}</span></div>
+      <div class="w-tx"><b>${esc(d.area)}　<span class="num">${Math.round(f.hi)}°C / ${lo}°C</span></b><span>${lab}${rain}${cold}</span></div>
       <span class="w-tag live">預報</span></div>`;
   }
   return `<div class="wcard">${hollyI}<div class="w-ic">${icon('snow',24)}</div>
