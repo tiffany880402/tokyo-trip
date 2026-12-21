@@ -526,23 +526,23 @@ function weatherHtml(d){
     const rain = f.p != null && f.p >= 30 ? `・降雨機率 ${f.p}%，帶傘` : (f.p != null ? `・降雨機率 ${f.p}%` : '');
     return `<div class="wcard">${hollyI}<div class="w-ic w-em">${em}</div>
       <div class="w-tx"><b>${esc(d.area)}　<span class="num">${Math.round(f.hi)}°C / ${lo}°C</span></b><span>${lab}${rain}${cold}</span></div>
-      <span class="w-tag live">預報</span></div>`;
+      <span class="w-tag live">預報</span></div>`.replace('<div class="wcard">','<div class="wcard" data-wx>');
   }
   return `<div class="wcard">${hollyI}<div class="w-ic">${icon('snow',24)}</div>
       <div class="w-tx"><b>${esc(d.area)}　<span class="num">${d.cl[0]}°C / ${d.cl[1]}°C</span></b><span>${wxErr ? '預報暫時抓不到，回到這頁會再試' : '出發前約兩週自動換成真的預報'}</span></div>
-      <span class="w-tag">往年平均</span></div>`;
+      <span class="w-tag">往年平均</span></div>`.replace('<div class="wcard">','<div class="wcard" data-wx>');
 }
 let wxErr = false, wxBusy = false;
 async function loadWeather(){
-  if (wxBusy) return; wxBusy = true; try { await loadWeather0(); } finally { wxBusy = false; }
+  if (wxBusy) return; wxBusy = true; try { await loadWeather0(arguments[0]); } finally { wxBusy = false; }
 }
-async function loadWeather0(){
+async function loadWeather0(force){
   const now = Date.now(), last = DAYS[DAYS.length - 1].date;
   if (new Date(last + 'T23:59:00+09:00').getTime() < now) return;           // 旅行結束就不抓了
   if (new Date(DAYS[0].date + 'T00:00:00+09:00').getTime() - now > 17 * 864e5) return; // 還太早，預報抓不到
   let changed = false;
   await Promise.all(Object.entries(WX_LOC).map(async ([k, [la, lo]]) => {
-    if (WX[k] && now - WX[k].at < 3 * 3600e3) return;                         // 3 小時內抓過就用快取
+    if (!force && WX[k] && now - WX[k].at < 3 * 3600e3 && WX[k].days && WX[k].days[DAYS[0].date]) return;                         // 3 小時內抓過就用快取
     try {
       const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`, { cache: 'no-store' });
       if (!r.ok){ wxErr = true; return; } const j = await r.json(), dd = j.daily || {}, days = {};
@@ -554,6 +554,20 @@ async function loadWeather0(){
   if (changed){ try { localStorage.setItem('tk-wx', JSON.stringify(WX)); } catch(e){} renderPlan(); fillHeroStatus(); }
 }
 
+document.addEventListener('click', async e => {
+  if (!e.target.closest('[data-wx]')) return;
+  toast('更新天氣中…'); await loadWeather(true);
+  toast(wxErr ? '抓不到天氣預報，請檢查網路或稍後再試' : '天氣已更新');
+});
+// 有新版本就自動重新載入（主畫面 App 常常會卡在舊版）
+const MY_JS = [...document.scripts].map(x => x.src).find(x => /assets\/index-.*\.js/.test(x)) || '';
+async function checkVersion(){
+  if (!MY_JS) return;
+  try { const h = await (await fetch('./index.html', { cache: 'no-store' })).text();
+    const m = h.match(/assets\/index-[^"']+\.js/); if (m && !MY_JS.includes(m[0]) && sessionStorage.getItem('tk-reload') !== m[0]){ sessionStorage.setItem('tk-reload', m[0]); location.reload(); } } catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
+setTimeout(checkVersion, 5000);
 // 加到主畫面的 App 會一直留在背景，不會重新載入：回到前景、每 30 分鐘都再抓一次
 document.addEventListener('visibilitychange', () => { if (!document.hidden && TRIP) loadWeather(); });
 setInterval(() => { if (!document.hidden && TRIP) loadWeather(); }, 30 * 60e3);
